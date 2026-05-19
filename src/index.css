@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Map palette — Mediterranean piazza at golden hour */
+  --sky-top: #1b1d2e;
+  --sky-mid: #2a263c;
+  --sky-bot: #463b48;
+  --ground-grass-a: #88a96b;
+  --ground-grass-b: #7da062;
+  --ground-grass-shadow: #5e7c4a;
+  --ground-road: #d4b083;
+  --ground-road-edge: #b89465;
+  --ground-plaza: #e3cda3;
+  --ground-plaza-line: #b89766;
+  --ink-outline: #2a1f17;
+  --warm-shadow: rgba(38, 24, 14, 0.42);
+  --path-glow: #f3c577;
+  --path-glow-soft: rgba(243, 197, 119, 0.4);
+
+  /* UI palette */
+  --bg-ink: #0a0c14;
+  --bg-paper: #161826;
+}
+
+html {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--bg-ink);
+}
+
+/* Visually hidden but available to assistive tech */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link surfaces only when focused */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-paper);
+  color: #f3c577;
+  border: 1px solid #f3c577;
+  border-radius: 0.5rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+}
+
+body {
+  font-family:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings:
+    "ss01" on,
+    "ss02" on,
+    "cv11" on;
+  color: #efe7d2;
+}
+
+/* Default focus styling: visible only when focused via keyboard (not click). */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid #f3c577;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Touch-action: avoid double-tap zoom delay on all interactive controls. */
+button,
+[role="button"],
+a,
+select,
+input,
+textarea,
+label {
+  touch-action: manipulation;
+}
+
+/* Make icon-button tap-highlight intentional rather than the default
+   browser blue flash on dark backgrounds. */
+button,
+[role="button"],
+a {
+  -webkit-tap-highlight-color: rgba(243, 197, 119, 0.25);
+}
+
+/* paper grain — subtle film texture overlay applied via ::before on map */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.7 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 160px 160px;
+}
+
+/* vignette around map */
+.vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(0, 0, 0, 0.32) 100%
+  );
+}
+
+/* scrollbar */
+.log-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.log-scroll::-webkit-scrollbar-thumb {
+  background: rgba(244, 234, 213, 0.18);
+  border-radius: 999px;
+}
+.log-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 234, 213, 0.3);
+}
+.log-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* numeric tabular */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* small caps for editorial vibe */
+.smallcap {
+  font-feature-settings: "smcp" on;
+  text-transform: lowercase;
+  letter-spacing: 0.12em;
+}
+
+/* path drawing animation */
+@keyframes path-trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* gentle hover pop */
+.hover-pop {
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms ease;
+}
+.hover-pop:hover {
+  transform: translateY(-1px);
+}
+
+/* clamp helpers */
+.line-clamp-6 {
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Reduced motion: kill non-essential animations and transitions.
+   Keep functional state changes (focus rings, color shifts) instant. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hover-pop:hover {
+    transform: none !important;
+  }
+}
