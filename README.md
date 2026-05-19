@@ -18,16 +18,20 @@ fisicamente nell'edificio corrispondente, dialoga con lo specialista e raccoglie
 il risultato. Quando l'obiettivo è raggiunto, torna a casa e produce un report
 finale.
 
-**Specialisti disponibili:**
+**Specialisti disponibili (10):**
 
-| Edificio        | Agente       | Ruolo                                   |
-| --------------- | ------------ | --------------------------------------- |
-| Biblioteca      | `RESEARCHER` | Ricerca informazioni                    |
-| Studio          | `WRITER`     | Scrive e sintetizza testi               |
-| Laboratorio     | `CODER`      | Scrive ed esegue codice in sandbox      |
-| Tribunale       | `CRITIC`     | Valuta, fa fact-checking                |
-| Osservatorio    | `ANALYST`    | Calcoli, statistiche, ragionamento dati |
-| Atelier         | `DESIGNER`   | Mood, descrizioni visive, naming        |
+| Edificio     | Agente        | Ruolo                                                              | Tool reale      |
+| ------------ | ------------- | ------------------------------------------------------------------ | --------------- |
+| Biblioteca   | `RESEARCHER`  | Cerca informazioni aggiornate sul web                              | `google_search` |
+| Studio       | `WRITER`      | Trasforma materiali in testi chiari (annunci, sommari, paragrafi)  | —               |
+| Laboratorio  | `CODER`       | Scrive ed esegue codice JS in sandbox                              | `js_sandbox`    |
+| Tribunale    | `CRITIC`      | Valuta proposte, identifica rischi, fa fact-checking               | —               |
+| Osservatorio | `ANALYST`     | Calcoli, stime numeriche, KPI e ordini di grandezza                | —               |
+| Atelier      | `DESIGNER`    | Direzione visiva, palette, mood, riferimenti stilistici            | —               |
+| Cittadella   | `STRATEGIST`  | Posizionamento, scenari, mosse prioritarie e vantaggio competitivo | —               |
+| Borsa        | `ECONOMIST`   | Mercato, pricing, business model, unit economics e ROI             | —               |
+| Officina     | `ENGINEER`    | Architettura tecnica, fattibilità, stima sforzo e rischi tech      | —               |
+| Notaio       | `LEGAL`       | Compliance, GDPR, AI Act, IP e rischi contrattuali                 | —               |
 
 ---
 
