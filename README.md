@@ -38,10 +38,9 @@ finale.
 ## Stack
 
 - **React 18 + Vite + TypeScript**
-- **Phaser 3** per la mappa pixel-art e l'animazione su griglia
-- **easystar.js** per il pathfinding A\*
+- **SVG inline** per la città silhouette notturna, l'agente e le animazioni
 - **Zustand** per lo stato applicativo
-- **TailwindCSS** per la UI laterale
+- **TailwindCSS** + inline styles editoriali (Cormorant Garamond + JetBrains Mono)
 - **Google Gemini API** (`@google/generative-ai`) come LLM dell'Orchestrator e degli specialisti
 
 ---
@@ -81,7 +80,7 @@ L'app sarà raggiungibile su `http://localhost:5173`.
 ```
 src/
 ├── agents/        # Orchestrator, specialisti, tipi e metadati
-├── city/          # Mappa, edifici, pathfinding, view Phaser
+├── city/          # CityView side-view, silhouette, agente, layout
 ├── llm/           # Client Gemini e prompt template
 ├── store/         # Zustand store della missione
 ├── tools/         # Tool a disposizione degli specialisti (es. eval JS)
@@ -95,7 +94,7 @@ src/
 1. L'utente fornisce un obiettivo.
 2. L'Orchestrator chiama Gemini con un prompt strutturato e riceve una decisione
    in JSON: `{ action: "GO_TO" | "RETURN_HOME" | "FINISH", target?, ... }`.
-3. Animazione di walk verso l'edificio scelto (A\* sulla griglia).
+3. Animazione di walk verso l'edificio scelto sulla skyline.
 4. All'arrivo, dialogo con lo specialista (nuova call Gemini con il system prompt
    del ruolo).
 5. Lo specialista può usare i tool a sua disposizione (es. esecuzione JS in

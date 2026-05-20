@@ -1,130 +1,220 @@
 import { useMission } from "../store/missionStore";
+import { SPECIALIST_META_BY_ROLE } from "../agents/specialistsMeta";
 
-const STATUS_CFG: Record<string, { label: string; dot: string; chip: string }> =
-  {
-    idle: {
-      label: "in attesa",
-      dot: "bg-cream-deep",
-      chip: "text-cream-deep",
-    },
-    thinking: {
-      label: "ragiona",
-      dot: "bg-gold",
-      chip: "text-gold-bright",
-    },
-    walking: {
-      label: "cammina",
-      dot: "bg-clay",
-      chip: "text-clay",
-    },
-    talking: {
-      label: "consulta",
-      dot: "bg-sage",
-      chip: "text-sage",
-    },
-    done: {
-      label: "missione conclusa",
-      dot: "bg-sage",
-      chip: "text-sage",
-    },
-  };
+const STATUS_LABEL: Record<string, string> = {
+  idle: "in attesa",
+  thinking: "ragiona",
+  walking: "in cammino",
+  talking: "consulta",
+  done: "missione conclusa",
+};
 
 interface Props {
   onOpenReport: () => void;
 }
 
+/**
+ * Pill orizzontale "stato · ruolo · passo · progresso" — galleggia nel cielo
+ * della scena. Usa la palette editoriale Cielo (Cormorant Garamond + JetBrains Mono).
+ */
 export function MissionControl({ onOpenReport }: Props): JSX.Element {
-  const objective = useMission((s) => s.objective);
   const status = useMission((s) => s.status);
   const step = useMission((s) => s.step);
   const progress = useMission((s) => s.progress);
   const target = useMission((s) => s.currentTarget);
   const finalReport = useMission((s) => s.finalReport);
 
-  const cfg = STATUS_CFG[status] ?? STATUS_CFG["idle"]!;
+  const live = status !== "idle";
+  const meta = target && target !== "HOME" ? SPECIALIST_META_BY_ROLE[target] : null;
+  const ruolo = meta ? meta.label : target === "HOME" ? "Casa" : "—";
+  const statoLabel = STATUS_LABEL[status] ?? "in attesa";
 
   return (
-    <div className="bg-paper/95 backdrop-blur-sm border border-paper-edge rounded-2xl p-5 shadow-glass-sm relative">
-      {/* decorative corner */}
-      <div aria-hidden="true" className="absolute top-3 right-3 w-12 h-12 border-t border-r border-gold/30 rounded-tr-xl pointer-events-none" />
-      <div aria-hidden="true" className="absolute bottom-3 left-3 w-12 h-12 border-b border-l border-gold/30 rounded-bl-xl pointer-events-none" />
+    <div
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 24,
+        padding: "12px 24px",
+        background: "rgba(10, 16, 18, 0.55)",
+        border: "1px solid rgba(216,206,184,0.16)",
+        borderRadius: 999,
+        backdropFilter: "blur(8px)",
+        color: "#e4dccb",
+        fontFamily: '"Cormorant Garamond", Georgia, serif',
+        whiteSpace: "nowrap",
+      }}
+      role="status"
+      aria-live="polite"
+    >
+      <InlineKV label="stato">
+        <span
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+          }}
+        >
+          <span
+            aria-hidden="true"
+            style={{
+              width: 7,
+              height: 7,
+              borderRadius: 999,
+              background: live ? "#87c982" : "#7d7768",
+              boxShadow: live ? "0 0 8px rgba(135,201,130,0.45)" : "none",
+              flexShrink: 0,
+            }}
+          />
+          {statoLabel}
+        </span>
+      </InlineKV>
 
-      <div className="flex items-center justify-between mb-3">
-        <h2 className="font-display text-xs font-light italic text-cream-dim smallcap">
-          mission control
-        </h2>
-        {finalReport && (
-          <button
-            type="button"
-            onClick={onOpenReport}
-            className="hover-pop font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-full bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold-bright font-medium"
-          >
-            ↗ apri report
-          </button>
-        )}
-      </div>
+      <Divider />
 
-      {/* Objective in display serif italic — gives it editorial gravitas */}
-      <div className="mb-4">
-        <div className="font-mono text-[9px] uppercase tracking-wider3 text-cream-deep mb-1">
-          obiettivo
-        </div>
-        {objective ? (
-          <p className="font-display text-[15px] text-cream leading-snug italic"
-             style={{ fontVariationSettings: '"opsz" 36' }}>
-            «&thinsp;{objective}&thinsp;»
-          </p>
-        ) : (
-          <p className="font-display italic text-cream-deep/70 text-sm">
-            nessun obiettivo impostato
-          </p>
-        )}
-      </div>
+      <InlineKV label="ruolo">
+        <span
+          style={{
+            fontFamily: '"Cormorant Garamond", Georgia, serif',
+            fontStyle: "italic",
+            fontSize: 15,
+            color: meta ? "#e8c878" : "#bdb39f",
+          }}
+        >
+          {ruolo}
+        </span>
+      </InlineKV>
 
-      <div className="grid grid-cols-2 gap-4 mb-4">
-        <div>
-          <div className="font-mono text-[9px] uppercase tracking-wider3 text-cream-deep mb-1.5">
-            stato
-          </div>
-          <div className="flex items-center gap-2" role="status" aria-live="polite">
-            <span aria-hidden="true" className={`w-2 h-2 rounded-full ${cfg.dot} animate-pulse-soft`} />
-            <span className={`font-mono text-xs ${cfg.chip}`}>
-              {cfg.label}
-            </span>
-          </div>
-        </div>
-        <div>
-          <div className="font-mono text-[9px] uppercase tracking-wider3 text-cream-deep mb-1.5">
-            passo
-          </div>
-          <div className="font-mono text-xs text-cream tabular">
-            <span className="text-gold-bright text-sm">{step.toString().padStart(2, "0")}</span>
-            {target && (
-              <span className="text-cream-deep ml-2">→ {target}</span>
-            )}
-          </div>
-        </div>
-      </div>
+      <Divider />
 
-      <div>
-        <div className="flex justify-between font-mono text-[9px] uppercase tracking-wider3 text-cream-deep mb-1.5">
-          <span>progresso</span>
-          <span className="tabular text-gold-bright" aria-hidden="true">{progress}%</span>
-        </div>
+      <InlineKV label="passo">
+        <span style={{ fontFamily: '"JetBrains Mono", ui-monospace, monospace' }}>
+          {String(step).padStart(2, "0")}
+        </span>
+      </InlineKV>
+
+      <Divider />
+
+      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <span
+          style={{
+            fontFamily: '"JetBrains Mono", ui-monospace, monospace',
+            fontSize: 9,
+            letterSpacing: "0.28em",
+            textTransform: "uppercase",
+            color: "#7d7768",
+          }}
+        >
+          progresso
+        </span>
         <div
-          className="h-1.5 bg-ink-deep rounded-full overflow-hidden border border-paper-edge/50"
           role="progressbar"
           aria-valuenow={progress}
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-label="Progresso missione"
+          style={{
+            width: 180,
+            height: 2,
+            background: "rgba(216,206,184,0.14)",
+            position: "relative",
+          }}
         >
           <div
-            className="h-full bg-gradient-to-r from-gold via-gold-bright to-sage ease-out"
-            style={{ width: `${progress}%`, transition: "width 600ms ease-out" }}
+            style={{
+              position: "absolute",
+              top: 0,
+              bottom: 0,
+              left: 0,
+              width: `${progress}%`,
+              background: "#e8c878",
+              boxShadow: "0 0 8px rgba(232,200,120,0.4)",
+              transition: "width .6s cubic-bezier(.2,.7,.3,1)",
+            }}
           />
         </div>
+        <span
+          style={{
+            fontFamily: '"JetBrains Mono", ui-monospace, monospace',
+            fontSize: 13,
+            color: "#e4dccb",
+            minWidth: 36,
+            textAlign: "right",
+          }}
+        >
+          {Math.round(progress)}%
+        </span>
       </div>
+
+      {finalReport && (
+        <>
+          <Divider />
+          <button
+            type="button"
+            onClick={onOpenReport}
+            style={{
+              fontFamily: '"JetBrains Mono", ui-monospace, monospace',
+              fontSize: 10,
+              letterSpacing: "0.24em",
+              textTransform: "uppercase",
+              padding: "6px 12px",
+              border: "1px solid rgba(232,200,120,0.5)",
+              background: "rgba(232,200,120,0.1)",
+              color: "#e8c878",
+              borderRadius: 999,
+              cursor: "pointer",
+            }}
+          >
+            ↗ report
+          </button>
+        </>
+      )}
     </div>
+  );
+}
+
+function InlineKV({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}): JSX.Element {
+  return (
+    <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
+      <span
+        style={{
+          fontFamily: '"JetBrains Mono", ui-monospace, monospace',
+          fontSize: 9,
+          letterSpacing: "0.28em",
+          textTransform: "uppercase",
+          color: "#7d7768",
+        }}
+      >
+        {label}
+      </span>
+      <span
+        style={{
+          fontFamily: '"JetBrains Mono", ui-monospace, monospace',
+          fontSize: 14,
+          color: "#e4dccb",
+        }}
+      >
+        {children}
+      </span>
+    </div>
+  );
+}
+
+function Divider(): JSX.Element {
+  return (
+    <span
+      aria-hidden="true"
+      style={{
+        display: "inline-block",
+        width: 1,
+        height: 22,
+        background: "rgba(216,206,184,0.16)",
+      }}
+    />
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useMission } from "../store/missionStore";
 import { SPECIALISTS_META } from "../agents/specialistsMeta";
+import { StarrySkyBackdrop } from "./StarrySkyBackdrop";
 
 const SPECIALISTS = SPECIALISTS_META;
 
@@ -47,26 +48,29 @@ export function SpecialistsPopover(): JSX.Element {
             role="dialog"
             aria-modal="true"
             aria-labelledby="about-dialog-title"
-            className="bg-paper border border-paper-edge rounded-2xl shadow-glass max-w-3xl w-full max-h-[88vh] flex flex-col relative overflow-hidden"
+            className="border border-gold/40 rounded-2xl shadow-glass max-w-3xl w-full max-h-[88vh] flex flex-col relative overflow-hidden"
             onClick={(e) => e.stopPropagation()}
-            style={{ overscrollBehavior: "contain" }}
+            style={{ overscrollBehavior: "contain", background: "#06090a" }}
           >
+            {/* ─── starry sky background — fills the dialog ─── */}
+            <StarrySkyBackdrop />
+
             {/* top accent line */}
             <div
               aria-hidden="true"
-              className="h-[3px] bg-gradient-to-r from-gold via-gold-bright to-sage"
+              className="h-[3px] relative z-10 bg-gradient-to-r from-gold via-gold-bright to-sage"
             />
-            {/* decorative corners */}
+            {/* decorative corner ornaments — piccoli, ai veri angoli */}
             <div
               aria-hidden="true"
-              className="absolute top-6 right-6 w-14 h-14 border-t-2 border-r-2 border-gold/40 rounded-tr-xl pointer-events-none"
+              className="absolute top-1.5 right-1.5 w-4 h-4 border-t-2 border-r-2 border-gold/60 rounded-tr-md pointer-events-none z-20"
             />
             <div
               aria-hidden="true"
-              className="absolute bottom-6 left-6 w-14 h-14 border-b-2 border-l-2 border-gold/40 rounded-bl-xl pointer-events-none"
+              className="absolute bottom-1.5 left-1.5 w-4 h-4 border-b-2 border-l-2 border-gold/60 rounded-bl-md pointer-events-none z-20"
             />
 
-            <header className="px-8 pt-7 pb-5 border-b border-paper-edge/60 flex items-start justify-between gap-4 relative">
+            <header className="px-8 pt-7 pb-5 border-b border-paper-edge/40 flex items-start justify-between gap-4 relative z-10">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-3">
                   <span className="font-mono text-[9px] uppercase tracking-wider3 text-gold-bright font-bold">
@@ -94,17 +98,17 @@ export function SpecialistsPopover(): JSX.Element {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Chiudi guida"
-                className="font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-full bg-ink-deep border border-paper-edge text-cream-dim hover:text-cream shrink-0"
+                className="font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-full bg-ink-deep/70 border border-paper-edge text-cream-dim hover:text-cream shrink-0 backdrop-blur-sm"
               >
                 <span aria-hidden="true">✕</span> chiudi
               </button>
             </header>
 
-            <div className="overflow-y-auto log-scroll px-8 py-6 space-y-6 text-cream-dim text-[13.5px] leading-relaxed">
+            <div className="overflow-y-auto log-scroll px-8 py-6 space-y-6 text-cream-dim text-[13.5px] leading-relaxed relative z-10">
               <Section title="Che cos'è">
                 <p>
                   Un <strong className="text-cream font-semibold">Orchestrator</strong> AI guidato
-                  da Gemini si muove in una città pixel-art e consulta uno alla volta dieci
+                  da Gemini si muove in una città notturna e consulta uno alla volta dieci
                   specialisti — ciascuno con un proprio ruolo, sede e tool — per raggiungere un
                   obiettivo che gli dai tu. Tutti i ragionamenti, le decisioni e i risultati sono
                   visibili in tempo reale sulla mappa e nel log laterale.
@@ -131,7 +135,7 @@ export function SpecialistsPopover(): JSX.Element {
                     <code className="font-mono text-[12px] px-1.5 py-0.5 rounded bg-ink-deep border border-paper-edge text-gold-bright">FINISH</code>.
                   </li>
                   <li>
-                    Cammina sulla griglia fino alla sede dello specialista scelto (pathfinding A*).
+                    Cammina nella città fino alla sede dello specialista scelto.
                   </li>
                   <li>
                     Consulta lo specialista: nuova call Gemini con system prompt e tool specifici
@@ -153,7 +157,7 @@ export function SpecialistsPopover(): JSX.Element {
               </Section>
 
               <Section title="I dieci specialisti">
-                <div className="overflow-x-auto border border-paper-edge/60 rounded-lg">
+                <div className="overflow-x-auto border border-paper-edge/60 rounded-lg bg-ink-deep/50 backdrop-blur-sm">
                   <table className="w-full text-[12px] font-mono">
                     <thead>
                       <tr className="border-b border-paper-edge/60 bg-ink-deep/40">
@@ -288,9 +292,9 @@ export function SpecialistsPopover(): JSX.Element {
               </Section>
             </div>
 
-            <footer className="px-8 py-3 border-t border-paper-edge/60 flex items-center justify-between">
+            <footer className="px-8 py-3 border-t border-paper-edge/40 flex items-center justify-between relative z-10">
               <span className="font-mono text-[10px] text-cream-deep">
-                <kbd className="px-1.5 py-0.5 rounded bg-ink-deep border border-paper-edge text-cream-dim">
+                <kbd className="px-1.5 py-0.5 rounded bg-ink-deep/70 border border-paper-edge text-cream-dim backdrop-blur-sm">
                   esc
                 </kbd>{" "}
                 per chiudere

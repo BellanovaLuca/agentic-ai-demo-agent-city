@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from "react";
+import { StarrySkyBackdrop } from "./StarrySkyBackdrop";
 
 interface Props {
   report: string;
@@ -240,18 +241,22 @@ export function ReportModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="report-modal-title"
-        className="bg-paper border border-paper-edge rounded-2xl shadow-glass max-w-3xl w-full max-h-[85vh] flex flex-col relative overflow-hidden"
+        className="border border-gold/40 rounded-2xl shadow-glass max-w-3xl w-full max-h-[85vh] flex flex-col relative overflow-hidden"
         onClick={(e) => e.stopPropagation()}
-        style={{ overscrollBehavior: "contain" }}
+        style={{ overscrollBehavior: "contain", background: "#06090a" }}
       >
+        {/* ─── starry sky background — fills the dialog ─── */}
+        <StarrySkyBackdrop />
+
         {/* warm top accent line */}
-        <div aria-hidden="true" className="h-[3px] bg-gradient-to-r from-gold via-gold-bright to-sage" />
+        <div aria-hidden="true" className="h-[3px] relative z-10 bg-gradient-to-r from-gold via-gold-bright to-sage" />
 
-        {/* decorative corner ornaments */}
-        <div aria-hidden="true" className="absolute top-6 right-6 w-14 h-14 border-t-2 border-r-2 border-gold/40 rounded-tr-xl pointer-events-none" />
-        <div aria-hidden="true" className="absolute bottom-6 left-6 w-14 h-14 border-b-2 border-l-2 border-gold/40 rounded-bl-xl pointer-events-none" />
+        {/* decorative corner ornaments — piccoli e ancorati ai veri angoli
+            così non sovrappongono i bottoni / il footer */}
+        <div aria-hidden="true" className="absolute top-1.5 right-1.5 w-4 h-4 border-t-2 border-r-2 border-gold/60 rounded-tr-md pointer-events-none z-20" />
+        <div aria-hidden="true" className="absolute bottom-1.5 left-1.5 w-4 h-4 border-b-2 border-l-2 border-gold/60 rounded-bl-md pointer-events-none z-20" />
 
-        <header className="px-8 pt-7 pb-5 border-b border-paper-edge/60 flex items-start justify-between gap-4 relative">
+        <header className="px-8 pt-7 pb-5 border-b border-paper-edge/40 flex items-start justify-between gap-4 relative z-10">
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-3">
               <span className="font-mono text-[9px] uppercase tracking-wider3 text-sage font-bold">
@@ -274,7 +279,7 @@ export function ReportModal({
             <button
               type="button"
               onClick={copy}
-              className="hover-pop font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-full bg-ink-deep border border-paper-edge text-cream-dim hover:text-cream"
+              className="hover-pop font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-full bg-ink-deep/70 border border-paper-edge text-cream-dim hover:text-cream backdrop-blur-sm"
               title="Copia report negli appunti"
               aria-label="Copia report negli appunti"
             >
@@ -284,20 +289,20 @@ export function ReportModal({
               type="button"
               onClick={onClose}
               aria-label="Chiudi report"
-              className="font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-full bg-ink-deep border border-paper-edge text-cream-dim hover:text-cream"
+              className="font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-full bg-ink-deep/70 border border-paper-edge text-cream-dim hover:text-cream backdrop-blur-sm"
             >
               <span aria-hidden="true">✕</span> chiudi
             </button>
           </div>
         </header>
 
-        <div className="overflow-y-auto log-scroll px-8 py-6">
+        <div className="overflow-y-auto log-scroll px-8 py-6 relative z-10">
           <MarkdownReport src={report} />
         </div>
 
-        <footer className="px-8 py-3 border-t border-paper-edge/60 flex items-center justify-between">
+        <footer className="px-8 py-3 border-t border-paper-edge/40 flex items-center justify-between relative z-10">
           <span className="font-mono text-[10px] text-cream-deep">
-            <kbd className="px-1.5 py-0.5 rounded bg-ink-deep border border-paper-edge text-cream-dim">
+            <kbd className="px-1.5 py-0.5 rounded bg-ink-deep/70 border border-paper-edge text-cream-dim backdrop-blur-sm">
               esc
             </kbd>{" "}
             per chiudere
@@ -310,3 +315,4 @@ export function ReportModal({
     </div>
   );
 }
+
