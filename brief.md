@@ -86,7 +86,7 @@ Rispondi SEMPRE in JSON valido:
 USER: "Obiettivo: {obiettivo_utente}. Storia azioni finora: {log}. 
        Prossima mossa?"
 
-## Setup iniziale per Claude Code
+## Setup iniziale
 1. Inizializza progetto Vite + React + TS
 2. Installa: phaser, zustand, @google/generative-ai, tailwindcss
 3. Crea struttura cartelle: /src/{city,agents,llm,ui,tools,store}

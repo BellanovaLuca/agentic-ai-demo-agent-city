@@ -27,7 +27,7 @@ export interface CityStop {
 
 /**
  * Ordine sinistra→destra degli stop visibili lungo la strada.
- * Specchiato dal design "Cielo" di Claude Design.
+ * Specchiato dal design "Cielo".
  */
 export const CITY_STOPS: CityStop[] = [
   { id: "HOME",       type: "house",       width: 90,  height: 90,  gap: 36 },
